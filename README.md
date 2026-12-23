@@ -117,6 +117,22 @@ npx wrangler pages deploy public --project-name rom-learn
 
 Deployment settings follow [Cloudflare's static HTML guide](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/) and [custom domain guide](https://developers.cloudflare.com/pages/configuration/custom-domains/). Implementation alone does not deploy the site, create a GitHub repository, create the Google Form/Sheet, or change DNS.
 
+## Fix: “Missing entry-point to Worker script or to assets directory”
+
+This error comes from the Workers command `npx wrangler deploy`. The default `wrangler.jsonc` belongs to Pages. Keep that configuration for the requested Pages deployment.
+
+If continuing with your existing **Workers** Git integration, set its deploy command to:
+
+```sh
+npx wrangler deploy --config wrangler.workers.jsonc
+```
+
+Use the repository root as the root directory and leave the build command empty (or use `exit 0`). The separate Workers config points to `./public`; no Worker script is needed for this static site. Ensure the config's `name` matches the Worker project name shown in Cloudflare. After pushing this file, retry the deployment. For a Worker, attach `learn.romdynamics.com` under the Worker's **Settings → Domains & Routes** rather than Pages custom domains.
+
+To use **Pages** as originally requested, create/select a Pages project and use the Pages settings and `wrangler pages deploy` command above. A Workers project and a Pages project use different deployment commands.
+
+Reference: [Cloudflare Workers static assets](https://developers.cloudflare.com/workers/static-assets/).
+
 ## Files and verification
 
 `public/index.html` is the shell; `public/script.js` handles rendering and interactions; `public/styles.css` contains the Flutter-inspired design; `public/data/site.js` contains all course and contact content. `public/_headers` adds Cloudflare security headers and ensures the content file is revalidated. DM Sans is copied from the reference with its SIL Open Font License.

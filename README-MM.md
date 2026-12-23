@@ -106,3 +106,19 @@ npx wrangler pages deploy public --project-name rom-learn
 ## မတင်ခင် စမ်းရန်
 
 Phone/desktop layout၊ course search/filter၊ course detail၊ outline ဖွင့်ကြည့်မှု၊ learning format တစ်ခုချင်းစီရဲ့ MMK/PCD၊ closed course အခြေအနေ၊ menu၊ back navigation၊ Facebook/Telegram URL အမှန်နဲ့ screenshot ပါတဲ့ Google Form submission တစ်ခုကို စစ်ပါ။ Site ကို browser width 320–1920px နဲ့ direct file preview မှာ စမ်းထားပါတယ်။ Form အမှန်နဲ့ end-to-end payment submission ကို link ဖြည့်ပြီးမှ စမ်းနိုင်ပါမယ်။
+
+## Missing entry-point error ဖြေရှင်းနည်း
+
+ဒီ error က **Workers** deploy command ဖြစ်တဲ့ `npx wrangler deploy` ကို သုံးနေချိန်မှာ default config က **Pages** အတွက် ဖြစ်နေလို့ ဖြစ်ပါတယ်။ Pages config ကို ဆက်ထိန်းထားပြီး Workers အတွက် `wrangler.workers.jsonc` ကို သီးသန့် ထည့်ထားပါတယ်။
+
+လက်ရှိ Workers Git integration နဲ့ ဆက်သုံးမယ်ဆိုရင် Cloudflare ရဲ့ **Deploy command** ကို ဒီအတိုင်း ပြောင်းပါ:
+
+```sh
+npx wrangler deploy --config wrangler.workers.jsonc
+```
+
+Root directory ကို repository root ထားပါ။ Build command ကို အလွတ်ထားနိုင်ပြီး လိုအပ်ရင် `exit 0` ထည့်ပါ။ Config ထဲက `name` ကို Cloudflare မှာရှိတဲ့ Worker project နာမည်နဲ့ တူအောင်ထားပါ။ ဖိုင်အသစ်ကို Git push လုပ်ပြီး deployment ကို retry လုပ်ပါ။ Workers သုံးရင် `learn.romdynamics.com` ကို Worker ရဲ့ **Settings → Domains & Routes** မှာ ချိတ်ပါ။
+
+မူလတောင်းဆိုထားတဲ့ **Pages** အဖြစ်တင်မယ်ဆိုရင် Pages project ကို ရွေး/အသစ်လုပ်ပြီး အပေါ်က Pages settings ကို သုံးပါ။ Pages အတွက် default `wrangler.jsonc` နဲ့ `wrangler pages deploy` command ကို ဆက်သုံးနိုင်ပါတယ်။
+
+လမ်းညွှန်: [Cloudflare Workers static assets](https://developers.cloudflare.com/workers/static-assets/)။
