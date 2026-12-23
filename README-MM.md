@@ -79,46 +79,26 @@ Google Form ရဲ့ **Pre-fill form** ကနေ course၊ learning format၊ a
 
 Course link ဥပမာ: `https://learn.romdynamics.com/#course/robotics-engineering`။ Refresh လုပ်လည်း static hosting မှာ အလုပ်လုပ်ပါတယ်။
 
-## Cloudflare Pages ပေါ်တင်နည်း
+## Cloudflare ပေါ်တင်နည်း — AMR project နဲ့တူညီသော setup
 
-ဒီ folder ကို သီးသန့် Git repository အဖြစ်တင်ပြီး Cloudflare မှာ **Workers & Pages → Create application → Pages → Import an existing Git repository** ကို ရွေးပါ။
+Default `wrangler.jsonc` ကို `amr.romdynamics.com` အတိုင်း `assets.directory: "./public"` နဲ့ ပြင်ထားပါတယ်။ Build step မလိုပါ။ Worker script ရေးစရာလည်း မလိုပါ။ Project name ကို `rom-learn` ထားပါတယ်။
 
-| Setting | Value |
-| --- | --- |
-| Framework preset | None |
-| Build command | `exit 0` |
-| Build output directory | `public` |
-| Root directory | Repository root |
-| Environment variables | မလိုပါ |
-
-Deploy ပြီးရင် Pages project ရဲ့ **Custom domains → Set up a custom domain** မှာ **learn.romdynamics.com** ထည့်ပါ။ Cloudflare မှာ domain zone ရှိရင် လမ်းညွှန်အတိုင်း DNS record ကို confirm လုပ်ပါ။ တခြား DNS provider သုံးရင် Cloudflare ပြတဲ့ `*.pages.dev` ကို CNAME ချိတ်ပါ။ DNS သီးသန့်မချိတ်မီ Pages project ရဲ့ Custom domains ထဲမှာ domain ကို ထည့်ရပါမယ်။
-
-`wrangler.jsonc` က Pages အတွက် ပြင်ထားပါတယ်။ Manual deploy လုပ်ချင်ရင်:
+Cloudflare Workers Git integration မှာ repository root ကို သုံးပါ။ **Build command ကို အလွတ်ထားပါ။** Default deploy command နဲ့ အလုပ်လုပ်ပါတယ်:
 
 ```sh
-npx wrangler pages deploy public --project-name rom-learn
+npx wrangler deploy
 ```
 
-မိမိ Pages project နာမည်မတူရင် `rom-learn` ကို ပြောင်းပါ။ AMR reference project က Workers command ကို ဒီ Pages config နဲ့ မသုံးပါနဲ့။
+`--config` နဲ့ `--assets` ထပ်ထည့်ဖို့ မလိုပါ။ အရင်က `--config wrangler.workers.jsonc` ထည့်ပြီးသားဆိုလည်း ဆက်အလုပ်လုပ်ပါတယ်။ ပြင်ထားတဲ့ default config ပါဝင်တဲ့ commit ကို Cloudflare က deploy လုပ်နေဖို့ လိုပါတယ်။ Worker name မတူကြောင်း error ပြမှ `name` ကို Cloudflare project နာမည်နဲ့ တူအောင်ပြင်ပါ။
 
-လမ်းညွှန်: [Cloudflare static HTML](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/)၊ [Custom domain](https://developers.cloudflare.com/pages/configuration/custom-domains/)။ လက်ရှိအလုပ်က implementation ဖြစ်ပြီး Cloudflare deploy၊ DNS ပြင်ဆင်မှုနဲ့ Google Form/Sheet တည်ဆောက်မှုကို မလုပ်ရသေးပါ။
+`learn.romdynamics.com` ကို Worker ရဲ့ **Settings → Domains & Routes → Add → Custom domain** မှာ ချိတ်ပါ။ ဒါက AMR လို Workers မှတစ်ဆင့် static ဖိုင်တွေ တင်ပေးတဲ့ပုံစံ ဖြစ်ပါတယ်။ Backend application မပါပါ။
+
+### Pages သီးသန့်သုံးချင်ရင်
+
+Cloudflare Pages project ကို ရွေးပြီး framework **None**၊ build command `exit 0`၊ output directory `public`၊ root directory repository root ထားပါ။ Default config က Workers အတွက်ဖြစ်ပြီး Pages မှာ dashboard output directory setting ကို သုံးပါ။ Manual Pages upload အတွက် `npx wrangler pages deploy public --project-name rom-learn` ကို သုံးနိုင်ပါတယ်။ Domain ကို Pages project ရဲ့ **Custom domains** မှာ ချိတ်ပါ။
+
+လမ်းညွှန်: [Workers static assets](https://developers.cloudflare.com/workers/static-assets/)၊ [Pages static HTML](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/)။ Local ပြင်ဆင်မှုပဲ လုပ်ထားပြီး Git push၊ Cloudflare deployment၊ DNS ပြင်ဆင်မှုနဲ့ Google Form/Sheet ဖန်တီးမှု မလုပ်ရသေးပါ။
 
 ## မတင်ခင် စမ်းရန်
 
 Phone/desktop layout၊ course search/filter၊ course detail၊ outline ဖွင့်ကြည့်မှု၊ learning format တစ်ခုချင်းစီရဲ့ MMK/PCD၊ closed course အခြေအနေ၊ menu၊ back navigation၊ Facebook/Telegram URL အမှန်နဲ့ screenshot ပါတဲ့ Google Form submission တစ်ခုကို စစ်ပါ။ Site ကို browser width 320–1920px နဲ့ direct file preview မှာ စမ်းထားပါတယ်။ Form အမှန်နဲ့ end-to-end payment submission ကို link ဖြည့်ပြီးမှ စမ်းနိုင်ပါမယ်။
-
-## Missing entry-point error ဖြေရှင်းနည်း
-
-ဒီ error က **Workers** deploy command ဖြစ်တဲ့ `npx wrangler deploy` ကို သုံးနေချိန်မှာ default config က **Pages** အတွက် ဖြစ်နေလို့ ဖြစ်ပါတယ်။ Pages config ကို ဆက်ထိန်းထားပြီး Workers အတွက် `wrangler.workers.jsonc` ကို သီးသန့် ထည့်ထားပါတယ်။
-
-လက်ရှိ Workers Git integration နဲ့ ဆက်သုံးမယ်ဆိုရင် Cloudflare ရဲ့ **Deploy command** ကို ဒီအတိုင်း ပြောင်းပါ:
-
-```sh
-npx wrangler deploy --config wrangler.workers.jsonc
-```
-
-Root directory ကို repository root ထားပါ။ Build command ကို အလွတ်ထားနိုင်ပြီး လိုအပ်ရင် `exit 0` ထည့်ပါ။ Config ထဲက `name` ကို Cloudflare မှာရှိတဲ့ Worker project နာမည်နဲ့ တူအောင်ထားပါ။ ဖိုင်အသစ်ကို Git push လုပ်ပြီး deployment ကို retry လုပ်ပါ။ Workers သုံးရင် `learn.romdynamics.com` ကို Worker ရဲ့ **Settings → Domains & Routes** မှာ ချိတ်ပါ။
-
-မူလတောင်းဆိုထားတဲ့ **Pages** အဖြစ်တင်မယ်ဆိုရင် Pages project ကို ရွေး/အသစ်လုပ်ပြီး အပေါ်က Pages settings ကို သုံးပါ။ Pages အတွက် default `wrangler.jsonc` နဲ့ `wrangler pages deploy` command ကို ဆက်သုံးနိုင်ပါတယ်။
-
-လမ်းညွှန်: [Cloudflare Workers static assets](https://developers.cloudflare.com/workers/static-assets/)။

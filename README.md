@@ -93,45 +93,27 @@ Modify objects in `courses` inside `public/data/site.js`. Keep each `slug` uniqu
 
 Routes use hashes, e.g. `/#course/robotics-engineering` and `/#payment/robotics-engineering`. These links reload correctly on static hosting without server rewrites. Search and selected fees live only in memory and reset on reload.
 
-## Cloudflare Pages
+## Cloudflare deployment — same setup as the AMR project
 
-Connect this directory as its own Git repository in **Workers & Pages → Create application → Pages → Import an existing Git repository**:
+The default `wrangler.jsonc` uses the same static-assets structure as `amr.romdynamics.com`: `assets.directory` points to `./public`. There is no build step and no Worker script to compile. The project name is `rom-learn`.
 
-| Setting | Value |
-| --- | --- |
-| Framework preset | None |
-| Build command | `exit 0` |
-| Build output directory | `public` |
-| Root directory | Repository root |
-| Environment variables | None |
-
-After deploying, open the Pages project's **Custom domains → Set up a custom domain** and add **learn.romdynamics.com**. Let Cloudflare create the DNS record when the zone is managed there; for external DNS, add the CNAME requested by Cloudflare. Associate the domain with the Pages project before manually configuring DNS.
-
-For an existing Pages project, a manual deployment is also possible:
+Connect the repository through Cloudflare's Workers Git integration using the repository root. Leave the build command empty. The standard deploy command works:
 
 ```sh
-npx wrangler pages deploy public --project-name rom-learn
+npx wrangler deploy
 ```
 
-`wrangler.jsonc` is a **Pages** configuration (`pages_build_output_dir`). Choose the actual project name if different. Do not use the AMR reference's Workers deploy command for this Pages configuration.
+No `--config` or `--assets` flag is required. The earlier `wrangler.workers.jsonc` remains compatible if your existing deploy command already refers to it. Ensure Cloudflare builds the commit containing the updated default config. If Cloudflare reports a Worker name mismatch, make the config's `name` match the project name displayed in Cloudflare.
 
-Deployment settings follow [Cloudflare's static HTML guide](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/) and [custom domain guide](https://developers.cloudflare.com/pages/configuration/custom-domains/). Implementation alone does not deploy the site, create a GitHub repository, create the Google Form/Sheet, or change DNS.
+Attach `learn.romdynamics.com` in the Worker's **Settings → Domains & Routes → Add → Custom domain**. This is static hosting through Workers, matching the AMR project. The website has no server-side application.
 
-## Fix: “Missing entry-point to Worker script or to assets directory”
+### Pages alternative
 
-This error comes from the Workers command `npx wrangler deploy`. The default `wrangler.jsonc` belongs to Pages. Keep that configuration for the requested Pages deployment.
+If you specifically choose a Cloudflare Pages project, select framework **None**, build command `exit 0`, output directory `public`, and repository root. The default config now targets Workers; Pages uses the dashboard's output directory setting. For a manual Pages upload, run `npx wrangler pages deploy public --project-name rom-learn`. Add the domain in the Pages project's **Custom domains** settings.
 
-If continuing with your existing **Workers** Git integration, set its deploy command to:
+References: [Workers static assets](https://developers.cloudflare.com/workers/static-assets/), [Pages static HTML](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/).
 
-```sh
-npx wrangler deploy --config wrangler.workers.jsonc
-```
-
-Use the repository root as the root directory and leave the build command empty (or use `exit 0`). The separate Workers config points to `./public`; no Worker script is needed for this static site. Ensure the config's `name` matches the Worker project name shown in Cloudflare. After pushing this file, retry the deployment. For a Worker, attach `learn.romdynamics.com` under the Worker's **Settings → Domains & Routes** rather than Pages custom domains.
-
-To use **Pages** as originally requested, create/select a Pages project and use the Pages settings and `wrangler pages deploy` command above. A Workers project and a Pages project use different deployment commands.
-
-Reference: [Cloudflare Workers static assets](https://developers.cloudflare.com/workers/static-assets/).
+Local implementation does not publish the site, push Git commits, change DNS, or create the Google Form/Sheet.
 
 ## Files and verification
 

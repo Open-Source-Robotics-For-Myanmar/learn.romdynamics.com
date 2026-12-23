@@ -2,5 +2,7 @@
   "$schema": "https://developers.cloudflare.com/workers/wrangler-schema.json",
   "name": "rom-learn",
   "compatibility_date": "2026-12-23",
-  "pages_build_output_dir": "./public"
+  "assets": {
+    "directory": "./public"
+  }
 }
