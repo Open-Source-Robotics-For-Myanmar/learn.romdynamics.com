@@ -32,7 +32,7 @@
   const icon = name => `<svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || paths.courses}</svg>`;
   let data, query = '', category = 'All', homeScroll = 0, currentView = '';
   const selectedFees = new Map();
-  let observer;
+  let observer, promoTimer;
   const closed = course => ['coming_soon','not_opening','temporarily_closed'].includes(course.availability);
   const status = course => ({coming_soon:'Coming soon',not_opening:'Not currently offered',temporarily_closed:'Temporarily closed',contact_to_confirm:'Contact to confirm'}[course.availability] || 'Open');
   const basis = fee => ['month','module'].includes(fee.basis) ? ` / ${escape(fee.basis)}` : ' / course';
@@ -108,8 +108,41 @@
     else if (returnFocus && matchMedia('(max-width: 999px)').matches) $('.menu-toggle').focus();
   }
   const heading = (eyebrow, title, subtitle) => `<p class="eyebrow">${escape(eyebrow)}</p><h2>${escape(title)}</h2><p class="muted section-intro">${escape(subtitle)}</p>`;
+  function startPromoCountdown() {
+    clearInterval(promoTimer);
+    const countdown = $('#promo-countdown');
+    if (!countdown) return;
+    const now = Date.now();
+    const dateParts = Object.fromEntries(new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Yangon', year: 'numeric', month: 'numeric', day: 'numeric'
+    }).formatToParts(now).map(part => [part.type, Number(part.value)]));
+    let year = dateParts.year;
+    let target = Date.UTC(year, 11, 31, 16, 30);
+    const liveUntil = Date.UTC(year + 1, 0, 1, 16, 30);
+    const isLive = now >= target && now < liveUntil;
+    if (now >= liveUntil) target = Date.UTC(++year, 11, 31, 16, 30);
+    const update = () => {
+      const remaining = Math.max(0, target - Date.now());
+      const units = [
+        [Math.floor(remaining / 86400000), 'ရက်'],
+        [Math.floor(remaining / 3600000) % 24, 'နာရီ'],
+        [Math.floor(remaining / 60000) % 60, 'မိနစ်'],
+        [Math.floor(remaining / 1000) % 60, 'စက္ကန့်']
+      ];
+      countdown.innerHTML = units.map(([value, label]) => `<span class="countdown-unit"><strong>${String(value).padStart(2, '0')}</strong><small lang="my">${label}</small></span>`).join('');
+      if (isLive || remaining === 0) {
+        $('#promo-status').textContent = 'Promotion is live';
+        clearInterval(promoTimer);
+      }
+    };
+    if (isLive) $('#promo-status').textContent = 'Promotion is live';
+    update();
+    if (!isLive) promoTimer = setInterval(update, 1000);
+  }
   function renderHome() {
     $('#main').innerHTML = `<div class="content home"><section id="dashboard" class="hero"><div class="hero-copy"><h1>Learn by building the machines of tomorrow.</h1><p>Practical courses and diplomas in robotics, AI and embedded systems. Learn through hands-on projects.</p><a class="button primary" href="#courses">Explore courses ${icon('arrow')}</a></div><div class="hero-visual">${artwork('', '', true)}</div></section><section id="courses"><div class="catalogue-heading"><div>${heading('Find your next skill','Explore courses','Choose a course, explore the outline, and find your learning path.')}</div><label class="search">${icon('search')}<span class="sr-only">Search courses</span><input id="search" type="search" placeholder="Search courses, skills, or topics" value="${escape(query)}" autocomplete="off"></label></div><div class="filters" role="group" aria-label="Filter by category">${['All', ...new Set(data.courses.map(c => c.category || 'Course'))].map(cat => `<button class="filter ${cat === category ? 'selected' : ''}" data-category="${escape(cat)}" aria-pressed="${cat === category}">${escape(cat === 'All' ? 'All courses' : cat)}</button>`).join('')}</div><p class="result-count muted" role="status" aria-live="polite"></p><div class="course-grid"></div></section><section id="wallet" class="wallet panel"><div class="wallet-header"><span>${icon('wallet')} My Wallet</span><span class="rate">${rateText()}</span></div><div class="wallet-body"><div class="wallet-empty">${icon('wallet')}</div><h2>Your coins, with a personal touch.</h2><p lang="my">မိမိ၏ Coin လက်ကျန်ပမာဏကို သိရှိလိုပါက Telegram မှတစ်ဆင့် ဆက်သွယ်မေးမြန်းနိုင်ပါသည်။</p><p class="muted">Contact our team on Telegram to check your coin balance.</p>${externalLink(data.contacts.telegram,'Check balance on Telegram','telegram',true)}<p class="muted small-text">${escape(data.coin.name)} (${escape(data.coin.symbol)}) · Fixed rate: ${rateText()}</p></div></section><section id="enrollment" class="learning-path"><p class="eyebrow">YOUR LEARNING PATH</p><h2>From fundamentals to a working system.</h2><div class="steps">${[['01','courses','Explore','Pick a course and review the outline, fee and coin value.'],['02','check','Enroll','Confirm the schedule with our team, then submit your details and payment screenshot through Google Form.'],['03','robot','Build & apply','Our team confirms your payment and shares your course access and learning instructions.']].map(([n,i,t,d]) => `<article><div class="step-top">${icon(i)}<span>${n}</span></div><h3>${t}</h3><p>${d}</p></article>`).join('')}</div><p lang="my" class="path-note">အချက်အလက်နှင့် ငွေလွှဲ Screenshot ကို Google Form မှတစ်ဆင့် ပေးပို့ပါ။ Coin လက်ကျန်အတွက် Telegram ကို ဆက်သွယ်ပါ။</p>${formLink()}</section><section id="support" class="contact panel"><div>${heading('Contact','Questions before you enroll?','Reach the ROM Dynamics team for course formats, schedules and enrollment support.')}<p lang="my" class="muted">သင်တန်းအကြောင်းနှင့် ငွေပေးချေမှုအတွက် Facebook Page သို့မဟုတ် Telegram မှ ဆက်သွယ်နိုင်ပါသည်။</p></div>${contacts()}</section><footer><span>© ${new Date().getFullYear()} ${escape(data.brand.name)}. All rights reserved.</span><a href="#courses">Courses ${icon('arrow')}</a></footer></div>`;
+    $('#courses').insertAdjacentHTML('beforebegin', `<section class="new-year-promo" aria-labelledby="new-year-title"><div class="promo-copy"><p class="promo-kicker">NEW YEAR SPECIAL · COMING SOON</p><h2 id="new-year-title">New Year Combo Bundle</h2><p lang="my">နှစ်သစ်ကူးအတွက် အထူး Combo Bundle အစီအစဉ်ကို မကြာမီ ကြေညာပေးပါမယ်။</p><strong class="promo-status" id="promo-status">Coming soon</strong></div><div class="promo-countdown"><p class="countdown-heading" lang="my">အစီအစဉ် စတင်ရန်အထိ</p><div class="countdown-units" id="promo-countdown" role="timer" aria-label="Countdown to New Year promotion"></div><p class="countdown-date">31 December · 11:00 PM · Myanmar Time</p></div></section>`);
+    startPromoCountdown();
     $('#search').addEventListener('input', event => { query = event.target.value; renderCourses(); });
     $$('.filter').forEach(button => button.addEventListener('click', () => {
       category = button.dataset.category;
