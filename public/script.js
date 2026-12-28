@@ -1502,7 +1502,8 @@
                 ${escape(course.duration || 'Flexible')}
               </span>
 
-              <span>
+              <span class="course-status status-${escape(course.availability || 'open')}">
+                <span class="status-indicator"></span>
                 ${escape(status(course))}
               </span>
 

@@ -1118,9 +1118,11 @@ footer a {
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 18px;
+  align-items: center;
 }
 
-.badges span {
+/* General badges */
+.badges > span:not(.course-status) {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -1129,12 +1131,116 @@ footer a {
   border-radius: 10px;
   padding: 7px 10px;
   font-size: 11px;
+  font-weight: 600;
+}
+
+/* General badges */
+.badges > span:not(.course-status) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f3f6fb;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Course status */
+.badges > .course-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
+/* Status dot */
+.badges .status-indicator {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 50%;
+  background: currentColor;
 }
 
 .badges .icon {
   width: 14px;
   height: 14px;
+} 
+
+
+/* ================================ COURSE STATUS ===================== */
+/* Course availability status */
+
+.course-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid transparent;
 }
+
+.status-indicator {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Available */
+
+.status-open {
+  color: #16734a;
+  background: #eaf7ef;
+  border-color: #c9ead5;
+}
+
+/* Coming soon */
+
+.status-coming_soon {
+  color: #95600b;
+  background: #fff6df;
+  border-color: #f1dfad;
+}
+
+/* Not currently offered */
+
+.status-not_opening {
+  color: #6654a3;
+  background: #f1edfb;
+  border-color: #ddd4f4;
+}
+
+/* Temporarily closed */
+
+.status-temporarily_closed {
+  color: #b13d3d;
+  background: #fff0f0;
+  border-color: #f2d0d0;
+}
+
+/* Contact to confirm */
+
+.status-contact_to_confirm {
+  color: #326c9c;
+  background: #edf5fc;
+  border-color: #d0e3f4;
+}
+
+/* ======================================================================================================================== */
 
 .detail h1 {
   font-size: 30px;
