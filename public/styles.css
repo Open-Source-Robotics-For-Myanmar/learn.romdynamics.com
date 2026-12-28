@@ -673,12 +673,33 @@ img {
 }
 
 .filters {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  padding: 4px 0 10px;
+
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.filters::-webkit-scrollbar {
+  display: none;
+}
+
+.filters .filter {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin-right: 8px;
+  flex: none;
 }
 
 .filter {
+  flex: 0 0 auto;
   border: 1px solid var(--line);
   background: #fff;
   color: var(--muted);
@@ -687,6 +708,7 @@ img {
   border-radius: 99px;
   font-size: 12px;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .filter:hover {
