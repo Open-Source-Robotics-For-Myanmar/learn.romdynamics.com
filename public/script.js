@@ -882,8 +882,7 @@
               )}
             </div>
 
-            <label class="search">
-              ${icon('search')}
+            <la {icon('search')}
 
               <span class="sr-only">
                 Search courses
