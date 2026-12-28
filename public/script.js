@@ -882,7 +882,9 @@
               )}
             </div>
 
-            <la {icon('search')}
+            <label class="search">
+
+              ${icon('search')}
 
               <span class="sr-only">
                 Search courses
@@ -895,6 +897,7 @@
                 value="${escape(query)}"
                 autocomplete="off"
               >
+
             </label>
 
           </div>
