@@ -30,14 +30,14 @@
     robot: '<rect x="4" y="7" width="16" height="13" rx="3"/><path d="M12 7V3m-9 8H1m22 0h-2M8 16h8"/><circle cx="8" cy="11" r="1"/><circle cx="16" cy="11" r="1"/>'
   };
   const icon = name => `<svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || paths.courses}</svg>`;
-  let data, query = '', category = 'All', homeScroll = 0, currentView = '';
+  let data, query = '', category = 'All';
   const selectedFees = new Map();
-  let observer, promoTimer;
+  let promoTimer;
   const closed = course => ['coming_soon','not_opening','temporarily_closed'].includes(course.availability);
   const status = course => ({coming_soon:'Coming soon',not_opening:'Not currently offered',temporarily_closed:'Temporarily closed',contact_to_confirm:'Contact to confirm'}[course.availability] || 'Open');
   const basis = fee => ['month','module'].includes(fee.basis) ? ` / ${escape(fee.basis)}` : ' / course';
-  const coinText = amount => `${format.format(amount / data.coin.mmkPerCoin)} ${escape(data.coin.symbol)}`;
-  const rateText = () => `1 ${escape(data.coin.symbol)} = ${format.format(data.coin.mmkPerCoin)} MMK`;
+  const coinText = amount => `${format.format(amount / data.coin.mmkPerCoin)} ${escape(data.coin.name)}`;
+  const rateText = () => `1 ${escape(data.coin.symbol)} Point = ${format.format(data.coin.mmkPerCoin)} MMK`;
   const brand = () => `<img src="assets/mark.svg" width="40" height="40" alt=""><span><strong>${escape(data.brand.name)}</strong><small>${escape(data.brand.tagline)}</small></span>`;
   function safeUrl(raw, hosts) {
     try {
@@ -50,7 +50,8 @@
     return href ? `<a class="button ${primary ? 'primary' : 'secondary'}" href="${escape(href)}" target="_blank" rel="noopener noreferrer">${icon(symbol)}${escape(label)}${icon('external')}</a>` : `<span class="button unavailable" aria-disabled="true">${icon(symbol)}${escape(label)} · link coming soon</span>`;
   }
   function contacts() {
-    return `<div class="actions">${externalLink(data.contacts.telegram, 'Telegram', 'telegram', true)}${externalLink(data.contacts.facebook, 'Facebook Page', 'facebook')}</div>`;
+    const telegram = safeUrl(data.contacts.telegram);
+    return `<div class="contact-options"><div class="actions">${externalLink(data.contacts.telegram, 'Telegram', 'telegram', true)}${externalLink(data.contacts.facebook, 'Facebook Page', 'facebook')}</div><a class="telegram-qr" href="${escape(telegram)}" target="_blank" rel="noopener noreferrer"><img src="assets/ROMRoboticsTelegramQR.jpeg" alt="Telegram QR code for @romrobotics_tele"><span><strong>@romrobotics_tele</strong><small>Scan to open Telegram</small></span></a></div>`;
   }
   function palette(cat) {
     if (cat === 'Artificial Intelligence') return ['purple','hub'];
@@ -71,41 +72,12 @@
     return `<svg class="course-art ${color} ${hero ? 'hero-art' : ''}" viewBox="0 0 530 300" aria-hidden="true"><defs><pattern id="${id}" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1.2" fill="currentColor" opacity=".19"/></pattern></defs><rect width="530" height="300" fill="url(#${id})"/><g class="art-trace"><path d="M315 150h93l46-46h58M315 162h87l46-46h52M315 174h81l46-46h46M215 150h-93l-46 46H18M215 138h-87l-46 46H30M215 126h-81l-46 46H42"/></g>${drawing}</svg>`;
   }
   function buildShell() {
-    $('#app').innerHTML = `<aside class="sidebar" id="sidebar" aria-label="Main navigation"><a class="brand" href="#dashboard">${brand()}</a><button class="sidebar-toggle icon-button" aria-label="Collapse sidebar" aria-expanded="true">${icon('back')}</button><p class="nav-label">LEARNING SPACE</p><nav>${[['dashboard','Dashboard','dashboard'],['courses','Courses','courses'],['wallet','My Wallet','wallet'],['enrollment','Enrollment','check'],['support','Support','support']].map(([id,label,symbol]) => `<a class="nav-item" href="#${id}" title="${label}">${icon(symbol)}<span>${label}</span></a>`).join('')}</nav><div class="sidebar-note"><span class="note-icon">${icon('robot')}</span><strong>Build your next chapter.</strong><p>Practical skills.<br>Real-world projects.</p><a href="#courses">Explore courses ${icon('arrow')}</a></div><p class="sidebar-foot">ROBOTICS · AI · EMBEDDED</p></aside><button class="menu-scrim" aria-label="Close menu" tabindex="-1" hidden></button><div class="workspace"><header class="topbar"><button class="menu-toggle icon-button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">${icon('menu')}</button><a class="brand mobile-brand" href="#dashboard">${brand()}</a><span class="topbar-label">Your next skill starts here.</span><a class="button secondary small" href="#support">${icon('support')}<span>Contact us</span></a></header><main id="main" tabindex="-1"></main></div>`;
+    $('#app').innerHTML = `<aside class="sidebar" id="sidebar" aria-label="Main navigation"><a class="brand" href="#dashboard">${brand()}</a><button class="sidebar-toggle icon-button" aria-label="Collapse sidebar" aria-expanded="true">${icon('back')}</button><p class="nav-label">LEARNING SPACE</p><nav>${[['courses','Courses','courses'],['wallet','My Wallet','wallet'],['enrollment','Enrollment','check'],['support','Support','support']].map(([id,label,symbol]) => `<a class="nav-item" href="#${id}" title="${label}" aria-label="${label}">${icon(symbol)}<span class="nav-label-full">${label}</span><span class="nav-label-short" aria-hidden="true">${({wallet:"Wallet",enrollment:"Enroll"})[id] || label}</span></a>`).join('')}</nav><div class="sidebar-note"><span class="note-icon">${icon('robot')}</span><strong>Build your next chapter.</strong><p>Practical skills.<br>Real-world projects.</p><a href="#courses">Explore courses ${icon('arrow')}</a></div><p class="sidebar-foot">ROBOTICS · AI · EMBEDDED</p></aside><button class="menu-scrim" aria-label="Close menu" tabindex="-1" hidden></button><div class="workspace"><header class="topbar"><button class="menu-toggle icon-button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">${icon('menu')}</button><a class="brand mobile-brand" href="#dashboard">${brand()}</a><span class="topbar-label">Your next skill starts here.</span><a class="button secondary small" href="#support">${icon('support')}<span>Contact us</span></a></header><main id="main" tabindex="-1"></main></div>`;
     $('.skip-link').addEventListener('click', event => { event.preventDefault(); $('#main').focus(); });
-    $('.menu-toggle').addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
-    $('.menu-scrim').addEventListener('click', () => setMenu(false));
-    $('.sidebar-toggle').addEventListener('click', () => {
-      if (matchMedia('(max-width: 999px)').matches) return setMenu(false);
-      const collapsed = document.body.classList.toggle('sidebar-collapsed');
-      $('.sidebar-toggle').setAttribute('aria-expanded', String(!collapsed));
-      $('.sidebar-toggle').setAttribute('aria-label', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
-    });
-    $$('.sidebar a').forEach(a => a.addEventListener('click', () => setMenu(false, false)));
-    document.addEventListener('keydown', event => {
-      if (!document.body.classList.contains('menu-open')) return;
-      if (event.key === 'Escape') setMenu(false);
-      if (event.key === 'Tab') {
-        const controls = $$('a, button', $('#sidebar')).filter(el => el.getClientRects().length);
-        const first = controls[0], last = controls.at(-1);
-        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-      }
-    });
-    matchMedia('(max-width: 999px)').addEventListener('change', () => { setMenu(false, false); syncSidebar(); });
-    syncSidebar();
-  }
-  function syncSidebar() {
-    $('#sidebar').inert = matchMedia('(max-width: 999px)').matches && !document.body.classList.contains('menu-open');
-  }
-  function setMenu(open, returnFocus = true) {
-    document.body.classList.toggle('menu-open', open);
-    $('.menu-toggle').setAttribute('aria-expanded', String(open));
-    $('.menu-scrim').hidden = !open;
-    $('.workspace').inert = open;
-    syncSidebar();
-    if (open) $('.sidebar .brand').focus();
-    else if (returnFocus && matchMedia('(max-width: 999px)').matches) $('.menu-toggle').focus();
+    const navItems = $$('.sidebar .nav-item').map(item => item.outerHTML).join('');
+    $('.topbar').innerHTML = `<a class="brand top-brand" href="#dashboard" aria-label="ROM Dynamics home">${brand()}</a><nav class="top-nav" aria-label="Main navigation">${navItems}</nav>`;
+    $('.sidebar').remove();
+    $('.menu-scrim').remove();
   }
   const heading = (eyebrow, title, subtitle) => `<p class="eyebrow">${escape(eyebrow)}</p><h2>${escape(title)}</h2><p class="muted section-intro">${escape(subtitle)}</p>`;
   function startPromoCountdown() {
@@ -139,18 +111,23 @@
     update();
     if (!isLive) promoTimer = setInterval(update, 1000);
   }
-  function renderHome() {
-    $('#main').innerHTML = `<div class="content home"><section id="dashboard" class="hero"><div class="hero-copy"><h1>Learn by building the machines of tomorrow.</h1><p>Practical courses and diplomas in robotics, AI and embedded systems. Learn through hands-on projects.</p><a class="button primary" href="#courses">Explore courses ${icon('arrow')}</a></div><div class="hero-visual">${artwork('', '', true)}</div></section><section id="courses"><div class="catalogue-heading"><div>${heading('Find your next skill','Explore courses','Choose a course, explore the outline, and find your learning path.')}</div><label class="search">${icon('search')}<span class="sr-only">Search courses</span><input id="search" type="search" placeholder="Search courses, skills, or topics" value="${escape(query)}" autocomplete="off"></label></div><div class="filters" role="group" aria-label="Filter by category">${['All', ...new Set(data.courses.map(c => c.category || 'Course'))].map(cat => `<button class="filter ${cat === category ? 'selected' : ''}" data-category="${escape(cat)}" aria-pressed="${cat === category}">${escape(cat === 'All' ? 'All courses' : cat)}</button>`).join('')}</div><p class="result-count muted" role="status" aria-live="polite"></p><div class="course-grid"></div></section><section id="wallet" class="wallet panel"><div class="wallet-header"><span>${icon('wallet')} My Wallet</span><span class="rate">${rateText()}</span></div><div class="wallet-body"><div class="wallet-empty">${icon('wallet')}</div><h2>Your coins, with a personal touch.</h2><p lang="my">မိမိ၏ Coin လက်ကျန်ပမာဏကို သိရှိလိုပါက Telegram မှတစ်ဆင့် ဆက်သွယ်မေးမြန်းနိုင်ပါသည်။</p><p class="muted">Contact our team on Telegram to check your coin balance.</p>${externalLink(data.contacts.telegram,'Check balance on Telegram','telegram',true)}<p class="muted small-text">${escape(data.coin.name)} (${escape(data.coin.symbol)}) · Fixed rate: ${rateText()}</p></div></section><section id="enrollment" class="learning-path"><p class="eyebrow">YOUR LEARNING PATH</p><h2>From fundamentals to a working system.</h2><div class="steps">${[['01','courses','Explore','Pick a course and review the outline, fee and coin value.'],['02','check','Enroll','Confirm the schedule with our team, then submit your details and payment screenshot through Google Form.'],['03','robot','Build & apply','Our team confirms your payment and shares your course access and learning instructions.']].map(([n,i,t,d]) => `<article><div class="step-top">${icon(i)}<span>${n}</span></div><h3>${t}</h3><p>${d}</p></article>`).join('')}</div><p lang="my" class="path-note">အချက်အလက်နှင့် ငွေလွှဲ Screenshot ကို Google Form မှတစ်ဆင့် ပေးပို့ပါ။ Coin လက်ကျန်အတွက် Telegram ကို ဆက်သွယ်ပါ။</p>${formLink()}</section><section id="support" class="contact panel"><div>${heading('Contact','Questions before you enroll?','Reach the ROM Dynamics team for course formats, schedules and enrollment support.')}<p lang="my" class="muted">သင်တန်းအကြောင်းနှင့် ငွေပေးချေမှုအတွက် Facebook Page သို့မဟုတ် Telegram မှ ဆက်သွယ်နိုင်ပါသည်။</p></div>${contacts()}</section><footer><span>© ${new Date().getFullYear()} ${escape(data.brand.name)}. All rights reserved.</span><a href="#courses">Courses ${icon('arrow')}</a></footer></div>`;
-    $('#courses').insertAdjacentHTML('beforebegin', `<section class="new-year-promo" aria-labelledby="new-year-title"><div class="promo-copy"><p class="promo-kicker">NEW YEAR SPECIAL · COMING SOON</p><h2 id="new-year-title">New Year Combo Bundle</h2><p lang="my">နှစ်သစ်ကူးအတွက် အထူး Combo Bundle အစီအစဉ်ကို မကြာမီ ကြေညာပေးပါမယ်။</p><strong class="promo-status" id="promo-status">Coming soon</strong></div><div class="promo-countdown"><p class="countdown-heading" lang="my">အစီအစဉ် စတင်ရန်အထိ</p><div class="countdown-units" id="promo-countdown" role="timer" aria-label="Countdown to New Year promotion"></div><p class="countdown-date">31 December · 8:30 PM · Myanmar Time</p></div></section>`);
-    startPromoCountdown();
-    $('#search').addEventListener('input', event => { query = event.target.value; renderCourses(); });
-    $$('.filter').forEach(button => button.addEventListener('click', () => {
-      category = button.dataset.category;
-      $$('.filter').forEach(b => { b.classList.toggle('selected', b === button); b.setAttribute('aria-pressed', String(b === button)); });
+  function renderHome(view = 'dashboard') {
+    $('#main').innerHTML = `<div class="content home"><section id="dashboard" class="hero"><div class="hero-copy"><h1>Learn by building the machines of tomorrow.</h1><p>Practical courses and diplomas in robotics, AI and embedded systems. Learn through hands-on projects.</p><a class="button primary" href="#courses">Explore courses ${icon('arrow')}</a></div><div class="hero-visual">${artwork('', '', true)}</div></section><section id="courses"><div class="catalogue-heading"><div>${heading('Find your next skill','Explore courses','Choose a course, explore the outline, and find your learning path.')}</div><label class="search">${icon('search')}<span class="sr-only">Search courses</span><input id="search" type="search" placeholder="Search courses, skills, or topics" value="${escape(query)}" autocomplete="off"></label></div><div class="filters" role="group" aria-label="Filter by category">${['All', ...new Set(data.courses.map(c => c.category || 'Course'))].map(cat => `<button class="filter ${cat === category ? 'selected' : ''}" data-category="${escape(cat)}" aria-pressed="${cat === category}">${escape(cat === 'All' ? 'All courses' : cat)}</button>`).join('')}</div><p class="result-count muted" role="status" aria-live="polite"></p><div class="course-grid"></div></section><section id="wallet" class="wallet panel"><div class="wallet-header"><span>${icon('wallet')} My Wallet</span><span class="rate">${rateText()}</span></div><div class="wallet-body"><div class="wallet-empty">${icon('wallet')}</div><h2>Your PCD Points, with a personal touch.</h2><p lang="my">မိမိ၏ PCD Points လက်ကျန်ပမာဏကို သိရှိလိုပါက Telegram မှတစ်ဆင့် ဆက်သွယ်မေးမြန်းနိုင်ပါသည်။</p><p class="muted">Contact our team on Telegram to check your PCD Points balance.</p>${externalLink(data.contacts.telegram,'Check balance on Telegram','telegram',true)}<p class="muted small-text">${escape(data.coin.name)} · Fixed rate: ${rateText()}</p></div></section><section id="enrollment" class="learning-path"><p class="eyebrow">YOUR LEARNING PATH</p><h2>From fundamentals to a working system.</h2><div class="steps">${[['01','courses','Explore','Pick a course and review the outline, fee and PCD Points value.'],['02','check','Enroll','Confirm the schedule with our team, then submit your details and payment screenshot through Google Form.'],['03','robot','Build & apply','Our team confirms your payment and shares your course access and learning instructions.']].map(([n,i,t,d]) => `<article><div class="step-top">${icon(i)}<span>${n}</span></div><h3>${t}</h3><p>${d}</p></article>`).join('')}</div><p lang="my" class="path-note">အချက်အလက်နှင့် ငွေလွှဲ Screenshot ကို Google Form မှတစ်ဆင့် ပေးပို့ပါ။ PCD Points လက်ကျန်အတွက် Telegram ကို ဆက်သွယ်ပါ။</p>${formLink()}</section><section id="support" class="contact panel"><div>${heading('Contact','Questions before you enroll?','Reach the ROM Dynamics team for course formats, schedules and enrollment support.')}<p lang="my" class="muted">သင်တန်းအကြောင်းနှင့် ငွေပေးချေမှုအတွက် Facebook Page သို့မဟုတ် Telegram မှ ဆက်သွယ်နိုင်ပါသည်။</p></div>${contacts()}</section><footer><span>© ${new Date().getFullYear()} ${escape(data.brand.name)}. All rights reserved.</span><a href="#courses">Courses ${icon('arrow')}</a></footer></div>`;
+    $('#dashboard').insertAdjacentHTML('beforebegin', `<section class="new-year-promo" aria-labelledby="new-year-title"><div class="promo-copy"><p class="promo-kicker">NEW YEAR SPECIAL · COMING SOON</p><h2 id="new-year-title">New Year Combo Bundle</h2><p lang="my">နှစ်သစ်ကူးအတွက် အထူး Combo Bundle အစီအစဉ်ကို မကြာမီ ကြေညာပေးပါမယ်။</p><strong class="promo-status" id="promo-status">Coming soon</strong></div><div class="promo-countdown"><p class="countdown-heading" lang="my">အစီအစဉ် စတင်ရန်အထိ</p><div class="countdown-units" id="promo-countdown" role="timer" aria-label="Countdown to New Year promotion"></div><p class="countdown-date">31 December · 8:30 PM · Myanmar Time</p></div></section>`);
+    if (view === 'dashboard') startPromoCountdown();
+    else clearInterval(promoTimer);
+    $$('.home > section').forEach(section => {
+      if (section.id !== view && !(view === 'dashboard' && section.classList.contains('new-year-promo'))) section.remove();
+    });
+    if (view === 'courses') {
+      $('#search').addEventListener('input', event => { query = event.target.value; renderCourses(); });
+      $$('.filter').forEach(button => button.addEventListener('click', () => {
+        category = button.dataset.category;
+        $$('.filter').forEach(b => { b.classList.toggle('selected', b === button); b.setAttribute('aria-pressed', String(b === button)); });
+        renderCourses();
+      }));
       renderCourses();
-    }));
-    renderCourses();
-    observeSections();
+    }
   }
   function renderCourses() {
     const term = query.trim().toLowerCase();
@@ -160,7 +137,18 @@
       const fee = [...course.fees].sort((a,b) => a.amount-b.amount)[0];
       return `<a class="course-card" href="#course/${escape(course.slug)}" aria-label="${escape(course.title)} — view course details"><div class="cover">${artwork(course.category,course.slug)}</div><div class="card-body"><p class="course-category">${escape(course.category || 'Course')}</p><h3>${escape(course.title)}</h3><p class="course-summary muted">${escape(course.summary)}</p><div class="facts"><span>${icon('clock')}${escape(course.duration || 'Flexible')}</span><span>${icon('layers')}${course.outline.sections.length} sections</span></div><div class="card-price"><div><strong>${closed(course) ? escape(status(course)) : fee ? `From ${money(fee.amount)}${basis(fee)}` : 'Contact to confirm'}</strong>${!closed(course) && fee ? `<small class="coin-value">${icon('coin')}${coinText(fee.amount)}${basis(fee)}</small>` : ''}</div>${icon('arrow')}</div></div></a>`;
     }).join('') : `<div class="empty-state">${icon('search')}<h3>No courses match that search</h3><p class="muted">Try a different course, skill or category.</p><button class="button secondary clear-filters">Clear filters</button></div>`;
-    $('.clear-filters')?.addEventListener('click', () => { query=''; category='All'; renderHome(); $('#search').focus(); });
+    $('.clear-filters')?.addEventListener('click', () => {
+      query = '';
+      category = 'All';
+      $('#search').value = '';
+      $$('.filter').forEach(button => {
+        const selected = button.dataset.category === 'All';
+        button.classList.toggle('selected', selected);
+        button.setAttribute('aria-pressed', String(selected));
+      });
+      renderCourses();
+      $('#search').focus();
+    });
   }
   function formLink(course, fee) {
     const href = formUrl(course, fee);
@@ -183,7 +171,7 @@
     return `<details class="outline-node"><summary><span>${escape(node.title)}</span><small>${count(node)} lessons</small></summary><div class="outline-content">${node.videos.length ? `<ol>${node.videos.map(v => `<li>${escape(v)}</li>`).join('')}</ol>` : ''}${node.children.map(outlineNode).join('')}</div></details>`;
   }
   function renderCourse(course, payment = false) {
-    $('#main').innerHTML = `<div class="content detail"><a class="back-link" href="${payment ? `#course/${escape(course.slug)}` : '#courses'}">${icon('back')}${payment ? 'Back to course' : 'Back to courses'}</a>${payment ? '' : `<div class="detail-cover cover">${artwork(course.category,course.slug)}</div>`}<div class="detail-layout"><div><div class="badges"><span>${escape(course.category || 'Course')}</span><span>${icon('clock')}${escape(course.duration || 'Flexible')}</span><span>${escape(status(course))}</span></div><h1>${payment ? 'Course enrollment' : escape(course.title)}</h1>${payment ? `<h2>${escape(course.title)}</h2>` : ''}<p class="detail-summary muted">${escape(course.summary)}</p>${payment ? `<div class="panel enrollment-instructions"><h2>Submit your payment details</h2><ol class="instructions"><li>Contact us on Facebook or Telegram to confirm availability, schedule and payment instructions.</li><li>Select your learning format and review the course fee and coin value.</li><li>Open the Google Form and enter your name, contact details, course and learning format.</li><li>Upload your payment screenshot in the form and submit it. Our team will confirm your enrollment.</li></ol><p lang="my">သင်တန်းကြေးမပေးသွင်းမီ အတန်းချိန်နှင့် ငွေလွှဲရန်အချက်အလက်များကို အရင်အတည်ပြုပါ။ ငွေလွှဲပြီးပါက Screenshot ကို Google Form တွင် တင်ပေးပါ။</p>${contacts()}<p class="muted small-text">The form sends your response to our Google Sheet. A Google account may be required by Google to upload your screenshot. You do not need a ROM Dynamics account.</p></div>` : `<h2 class="outline-heading">Course outline</h2><p class="muted">${course.outline.total_videos} video lessons in ${course.outline.sections.length} sections</p><div class="outline">${course.outline.sections.length ? course.outline.sections.map(outlineNode).join('') : '<p class="muted">The detailed outline is being prepared. Contact our team for the course plan.</p>'}</div>`}</div><aside class="fees panel" aria-labelledby="fees-heading"><h2 id="fees-heading">${payment ? 'Your enrollment' : 'Learning options'}</h2><p class="muted small-text">${rateText()} · Fixed coin rate</p>${closed(course) ? `<p class="availability-notice">${escape(status(course))}. Contact our team for updates.</p>${contacts()}` : course.fees.length ? `<label class="field-label" for="learning-format">Learning format</label><select id="learning-format">${course.fees.map((fee,i) => `<option value="${i}">${escape(fee.mode)}</option>`).join('')}</select><div id="fee-summary" aria-live="polite"></div><p class="muted small-text">Confirm availability and the fee basis with our team before payment.</p>${payment ? `<div id="form-link"></div><button class="button secondary copy-enrollment">${icon('layers')}Copy enrollment summary</button><p class="copy-status small-text" role="status"></p>` : `<a class="button primary full-width" href="#payment/${escape(course.slug)}">Enroll via Google Form ${icon('arrow')}</a><a class="text-link" href="#support">Questions? Contact us</a>`}` : `<p>Contact our team to confirm fees and enrollment options.</p>${contacts()}`}<div class="coin-note">${icon('coin')}<p>Course coin value = course fee ÷ ${format.format(data.coin.mmkPerCoin)}. Contact Telegram for your personal coin balance.</p></div></aside></div><footer><span>${escape(data.brand.name)} Learn</span><a href="#support">Contact & support ${icon('arrow')}</a></footer></div>`;
+    $('#main').innerHTML = `<div class="content detail"><a class="back-link" href="${payment ? `#course/${escape(course.slug)}` : '#courses'}">${icon('back')}${payment ? 'Back to course' : 'Back to courses'}</a>${payment ? '' : `<div class="detail-cover cover">${artwork(course.category,course.slug)}</div>`}<div class="detail-layout"><div><div class="badges"><span>${escape(course.category || 'Course')}</span><span>${icon('clock')}${escape(course.duration || 'Flexible')}</span><span>${escape(status(course))}</span></div><h1>${payment ? 'Course enrollment' : escape(course.title)}</h1>${payment ? `<h2>${escape(course.title)}</h2>` : ''}<p class="detail-summary muted">${escape(course.summary)}</p>${payment ? `<div class="panel enrollment-instructions"><h2>Submit your payment details</h2><ol class="instructions"><li>Contact us on Facebook or Telegram to confirm availability, schedule and payment instructions.</li><li>Select your learning format and review the course fee and PCD Points value.</li><li>Open the Google Form and enter your name, contact details, course and learning format.</li><li>Upload your payment screenshot in the form and submit it. Our team will confirm your enrollment.</li></ol><p lang="my">သင်တန်းကြေးမပေးသွင်းမီ အတန်းချိန်နှင့် ငွေလွှဲရန်အချက်အလက်များကို အရင်အတည်ပြုပါ။ ငွေလွှဲပြီးပါက Screenshot ကို Google Form တွင် တင်ပေးပါ။</p>${contacts()}<p class="muted small-text">The form sends your response to our Google Sheet. A Google account may be required by Google to upload your screenshot. You do not need a ROM Dynamics account.</p></div>` : `<h2 class="outline-heading">Course outline</h2><p class="muted">${course.outline.total_videos} video lessons in ${course.outline.sections.length} sections</p><div class="outline">${course.outline.sections.length ? course.outline.sections.map(outlineNode).join('') : '<p class="muted">The detailed outline is being prepared. Contact our team for the course plan.</p>'}</div>`}</div><aside class="fees panel" aria-labelledby="fees-heading"><h2 id="fees-heading">${payment ? 'Your enrollment' : 'Learning options'}</h2><p class="muted small-text">${rateText()} · Fixed PCD Points rate</p>${closed(course) ? `<p class="availability-notice">${escape(status(course))}. Contact our team for updates.</p>${contacts()}` : course.fees.length ? `<label class="field-label" for="learning-format">Learning format</label><select id="learning-format">${course.fees.map((fee,i) => `<option value="${i}">${escape(fee.mode)}</option>`).join('')}</select><div id="fee-summary" aria-live="polite"></div><p class="muted small-text">Confirm availability and the fee basis with our team before payment.</p>${payment ? `<div id="form-link"></div><button class="button secondary copy-enrollment">${icon('layers')}Copy enrollment summary</button><p class="copy-status small-text" role="status"></p>` : `<a class="button primary full-width" href="#payment/${escape(course.slug)}">Enroll via Google Form ${icon('arrow')}</a><a class="text-link" href="#support">Questions? Contact us</a>`}` : `<p>Contact our team to confirm fees and enrollment options.</p>${contacts()}`}<div class="coin-note">${icon('coin')}<p>Course PCD Points value = course fee ÷ ${format.format(data.coin.mmkPerCoin)}. Contact Telegram for your personal PCD Points balance.</p></div></aside></div><footer><span>${escape(data.brand.name)} Learn</span><a href="#support">Contact & support ${icon('arrow')}</a></footer></div>`;
     if ($('#learning-format')) {
       $('#learning-format').value = String(selectedFees.get(course.slug) || 0);
       const update = () => {
@@ -209,21 +197,11 @@
       if (active) a.setAttribute('aria-current','location'); else a.removeAttribute('aria-current');
     });
   }
-  function observeSections() {
-    observer?.disconnect();
-    observer = new IntersectionObserver(entries => {
-      const visible = entries.filter(e => e.isIntersecting).sort((a,b) => a.boundingClientRect.top-b.boundingClientRect.top);
-      if (visible.length) activate(visible[0].target.id);
-    }, {rootMargin:'-90px 0px -55% 0px',threshold:0});
-    $$('.home > section').forEach(section => observer.observe(section));
-  }
   function route(initial = false) {
     const raw = location.hash.slice(1) || 'dashboard';
     const [type,slug] = raw.split('/');
     if (['course','payment'].includes(type)) {
       const course = data.courses.find(c => c.slug === slug);
-      if (currentView === 'home') homeScroll = scrollY;
-      observer?.disconnect();
       if (course) {
         renderCourse(course,type === 'payment');
         document.title = `${course.title} — ${data.brand.name} Learn`;
@@ -231,23 +209,16 @@
       } else {
         $('#main').innerHTML = '<div class="content empty-state"><h1>Course not found</h1><p>This course link is unavailable.</p><a class="button primary" href="#courses">Browse courses</a></div>';
       }
-      currentView = type;
       scrollTo(0,0);
       if (!initial) $('#main').focus({preventScroll:true});
       return;
     }
-    const wasDetail = currentView !== 'home';
-    if (wasDetail) renderHome();
-    currentView='home';
+    const view = ['dashboard','courses','wallet','enrollment','support'].includes(type) ? type : 'dashboard';
+    renderHome(view);
     document.title=data.meta.title;
-    if (type === 'main') { $('#main').focus(); return; }
-    const id = ['dashboard','courses','wallet','enrollment','support'].includes(type) ? type : 'dashboard';
-    requestAnimationFrame(() => {
-      if (wasDetail && id === 'courses' && homeScroll > 0) scrollTo(0,homeScroll);
-      else $(`#${id}`).scrollIntoView({behavior:initial || wasDetail || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',block:'start'});
-      activate(id);
-      if (!initial) { const section=$(`#${id}`); section.tabIndex=-1; section.focus({preventScroll:true}); }
-    });
+    activate(view);
+    scrollTo(0,0);
+    if (!initial) $('#main').focus({preventScroll:true});
   }
   try {
     data=window.SITE_DATA;

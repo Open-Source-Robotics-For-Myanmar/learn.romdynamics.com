@@ -19,7 +19,7 @@ Open `http://localhost:8080`. No package installation, Flutter/Docker build, bac
 - All 27 original course/diploma records, their fees, availability and 2,622 lesson titles from the original Markdown catalogue.
 - Responsive sidebar/menu, course search, category filters, course details and expandable outlines.
 - Multiple learning formats and fee bases (course, month or module) remain intact.
-- Fixed rate **1 PCD = 5,000 MMK**. Each fee displays `fee / 5000` PCD with the same fee basis. This is informational; the site does not credit a wallet.
+- Fixed rate **1 PCD Point = 5,000 MMK**. Each fee displays `fee / 5000` PCD Points with the same fee basis. This is informational; the site does not credit a wallet.
 - My Wallet has no balance or transactions. Visitors are directed to Telegram to check their balance.
 - Enrollment opens an owner-supplied Google Form for student details and payment screenshots; Google Forms can save responses in a linked Google Sheet.
 - No admin, signup, signin, user profile, authentication, payment verification or automatic course access. Staff confirm enrollment and supply access separately.
@@ -119,4 +119,4 @@ Local implementation does not publish the site, push Git commits, change DNS, or
 
 `public/index.html` is the shell; `public/script.js` handles rendering and interactions; `public/styles.css` contains the Flutter-inspired design; `public/data/site.js` contains all course and contact content. `public/_headers` adds Cloudflare security headers and ensures the content file is revalidated. DM Sans is copied from the reference with its SIL Open Font License.
 
-Before launch, check a phone and desktop, search/filter, course details and outline expansion, all learning formats and their MMK/PCD values, closed courses, back navigation, menu keyboard navigation, real contact links, and a real Google Form submission with a screenshot. Existing files were browser-checked at widths from 320 to 1920px, including direct `file://` preview. End-to-end submission requires the real form.
+Before launch, check a phone and desktop, search/filter, course details and outline expansion, all learning formats and their MMK/PCD Points values, closed courses, back navigation, menu keyboard navigation, real contact links, and a real Google Form submission with a screenshot. Existing files were browser-checked at widths from 320 to 1920px, including direct `file://` preview. End-to-end submission requires the real form.

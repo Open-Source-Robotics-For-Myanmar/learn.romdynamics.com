@@ -1,4 +1,4 @@
-// Edit this file to update courses, contacts, Google Form and the fixed coin rate.
+// Edit this file to update courses, contacts, Google Form and the fixed PCD Points rate.
 window.SITE_DATA = {
   "meta": {
     "title": "ROM Dynamics Learn — Robotics, AI & Embedded Systems",
@@ -10,12 +10,12 @@ window.SITE_DATA = {
   },
   "coin": {
     "symbol": "PCD",
-    "name": "Premium Credit Dingar",
+    "name": "PCD Points",
     "mmkPerCoin": 5000
   },
   "contacts": {
     "facebook": "https://www.facebook.com/ROMROBOTS/",
-    "telegram": ""
+    "telegram": "https://t.me/romrobotics_tele"
   },
   "enrollment": {
     "googleFormUrl": "",

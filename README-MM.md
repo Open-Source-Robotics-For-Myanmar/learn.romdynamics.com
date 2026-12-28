@@ -23,18 +23,18 @@ python3 -m http.server 8080 --directory public
 | `contacts.telegram` | မိမိတို့ Telegram contact URL အမှန် |
 | `contacts.facebook` | Facebook Page URL; လောလောဆယ် AMR project ထဲက ROMROBOTS Page ကို သုံးထားပါတယ် |
 | `enrollment.googleFormUrl` | Google Form ရဲ့ ကျောင်းသားဖြည့်ရမည့် responder link |
-| `coin.mmkPerCoin` | 1 PCD ရဲ့ MMK တန်ဖိုး; တောင်းဆိုထားသည့်အတိုင်း `5000` ထည့်ထားပါတယ် |
+| `coin.mmkPerCoin` | 1 PCD Point ရဲ့ MMK တန်ဖိုး; တောင်းဆိုထားသည့်အတိုင်း `5000` ထည့်ထားပါတယ် |
 | `courses` | သင်တန်းနာမည်၊ ကြေး၊ category၊ အချိန်နဲ့ သင်ခန်းစာ outline |
 
 Telegram နဲ့ Google Form URL မရသေးလို့ အလွတ်ထားပါတယ်။ Link မဖြည့်ရသေးတဲ့နေရာမှာ အသိပေးစာ ပြထားပြီး payment မလုပ်ခင် team ကို ဆက်သွယ်ခိုင်းထားပါတယ်။ မတင်ခင် URL အမှန်တွေ ဖြည့်ပေးပါ။ Facebook Page မှန်ကန်မှုကိုလည်း စစ်ပါ။
 
 `window.SITE_DATA =` နဲ့ နောက်ဆုံး `;` ကို မဖျက်ပါနဲ့။ ကွင်းတွေ၊ comma တွေကို မပျက်အောင် ပြင်ပါ။ ဒီဖိုင်က public ဖြစ်တာကြောင့် password၊ API key၊ ကျောင်းသားအချက်အလက်၊ screenshot၊ private Google Sheet edit link တွေ မထည့်ပါနဲ့။
 
-## My Wallet နဲ့ PCD
+## My Wallet နဲ့ PCD Points
 
-My Wallet မှာ လက်ကျန် coin ကို အလွတ်ထားပါတယ်။ ကိုယ့်ရဲ့ balance သိချင်ရင် Telegram ကို ဆက်သွယ်ဖို့ ပြထားပါတယ်။
+My Wallet မှာ လက်ကျန် PCD Points ကို အလွတ်ထားပါတယ်။ ကိုယ့်ရဲ့ balance သိချင်ရင် Telegram ကို ဆက်သွယ်ဖို့ ပြထားပါတယ်။
 
-**1 PCD = 5,000 MMK** အသေသတ်မှတ်ထားပြီး `သင်တန်းကြေး ÷ 5000` နဲ့ course coin value ကို တွက်ပြပါတယ်။ ဥပမာ 350,000 MMK ဆိုရင် 70 PCD ဖြစ်ပါတယ်။ တစ်လကြေးဆိုရင် PCD ကိုလည်း တစ်လစာအဖြစ် ပြထားပါတယ်။ Website က wallet ထဲ coin အလိုအလျောက် ထည့်ပေးခြင်း မလုပ်ပါ။
+**1 PCD Point = 5,000 MMK** အသေသတ်မှတ်ထားပြီး `သင်တန်းကြေး ÷ 5000` နဲ့ course PCD Points value ကို တွက်ပြပါတယ်။ ဥပမာ 350,000 MMK ဆိုရင် 70 PCD Points ဖြစ်ပါတယ်။ တစ်လကြေးဆိုရင် PCD Points ကိုလည်း တစ်လစာအဖြစ် ပြထားပါတယ်။ Website က wallet ထဲ PCD Points အလိုအလျောက် ထည့်ပေးခြင်း မလုပ်ပါ။
 
 ## Google Form / Google Sheet ပြင်ဆင်နည်း
 
@@ -101,4 +101,4 @@ Cloudflare Pages project ကို ရွေးပြီး framework **None**�
 
 ## မတင်ခင် စမ်းရန်
 
-Phone/desktop layout၊ course search/filter၊ course detail၊ outline ဖွင့်ကြည့်မှု၊ learning format တစ်ခုချင်းစီရဲ့ MMK/PCD၊ closed course အခြေအနေ၊ menu၊ back navigation၊ Facebook/Telegram URL အမှန်နဲ့ screenshot ပါတဲ့ Google Form submission တစ်ခုကို စစ်ပါ။ Site ကို browser width 320–1920px နဲ့ direct file preview မှာ စမ်းထားပါတယ်။ Form အမှန်နဲ့ end-to-end payment submission ကို link ဖြည့်ပြီးမှ စမ်းနိုင်ပါမယ်။
+Phone/desktop layout၊ course search/filter၊ course detail၊ outline ဖွင့်ကြည့်မှု၊ learning format တစ်ခုချင်းစီရဲ့ MMK/PCD Points၊ closed course အခြေအနေ၊ menu၊ back navigation၊ Facebook/Telegram URL အမှန်နဲ့ screenshot ပါတဲ့ Google Form submission တစ်ခုကို စစ်ပါ။ Site ကို browser width 320–1920px နဲ့ direct file preview မှာ စမ်းထားပါတယ်။ Form အမှန်နဲ့ end-to-end payment submission ကို link ဖြည့်ပြီးမှ စမ်းနိုင်ပါမယ်။
