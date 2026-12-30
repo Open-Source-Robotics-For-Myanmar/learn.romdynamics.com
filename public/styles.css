@@ -2433,3 +2433,223 @@ footer a {
     max-width: 100%;
   }
 }
+
+/* =========================================================
+   20. NEW YEAR COURSE PROMOTIONS
+   ========================================================= */
+
+.new-year-promo:has(.promo-offers:not([hidden])) {
+  grid-template-columns: 1fr;
+  gap: 22px;
+  padding: clamp(22px, 3vw, 36px);
+  border-color: #e8d39c;
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      #ffedc2 0,
+      transparent 35%
+    ),
+    linear-gradient(135deg, #fffaf0, #ffffff 75%);
+}
+
+/* Promotion heading */
+
+.new-year-promo:has(.promo-offers:not([hidden])) .promo-copy {
+  max-width: 760px;
+}
+
+.new-year-promo:has(.promo-offers:not([hidden])) .promo-kicker {
+  display: inline-block;
+  padding: 7px 11px;
+  border-radius: 6px;
+  background: #fff0cb;
+  color: #956000;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.new-year-promo:has(.promo-offers:not([hidden])) .promo-copy h2 {
+  font-size: clamp(25px, 3vw, 34px);
+  letter-spacing: -.8px;
+  line-height: 1.2;
+}
+
+.new-year-promo:has(.promo-offers:not([hidden])) .promo-copy > p:not(.promo-kicker) {
+  margin-top: 10px;
+  line-height: 1.8;
+}
+
+.new-year-promo:has(.promo-offers:not([hidden])) .promo-status {
+  background: #e6f6ed;
+  color: #167345;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+/* Four-course grid */
+
+.promo-offers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+}
+
+.promo-course {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #e8e3d8;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 4px 16px #1427480a;
+  transition:
+    transform .2s ease,
+    box-shadow .2s ease,
+    border-color .2s ease;
+}
+
+.promo-course:hover {
+  transform: translateY(-4px);
+  border-color: #d6b86b;
+  box-shadow: 0 10px 25px #14274812;
+}
+
+.promo-course-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 17px;
+}
+
+.promo-course-category {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .8px;
+  color: var(--muted);
+}
+
+.promo-discount {
+  padding: 5px 8px;
+  border-radius: 5px;
+  background: #fff0cb;
+  color: #986000;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.promo-course h3 {
+  min-height: 66px;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+/* Price presentation */
+
+.promo-pricing {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 16px 0 18px;
+  padding-top: 14px;
+  border-top: 1px solid #edf0f4;
+}
+
+.promo-pricing del {
+  color: #8994a4;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.promo-pricing strong {
+  color: #0056d2;
+  font-size: clamp(19px, 1.7vw, 24px);
+  font-weight: 800;
+  letter-spacing: -.6px;
+  overflow-wrap: anywhere;
+}
+
+/* Course CTA */
+
+.promo-course-button {
+  width: 100%;
+  min-height: 42px;
+  margin-top: auto;
+  padding: 9px 10px;
+  border-radius: 9px;
+  background: #0056d2;
+  color: #fff;
+  font-size: 11px;
+}
+
+.promo-course-button:hover {
+  background: #0045aa;
+}
+
+/* Tablet */
+
+@media (max-width: 1050px) {
+  .promo-offers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .promo-course h3 {
+    min-height: auto;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 499px) {
+  .new-year-promo:has(.promo-offers:not([hidden])) {
+    padding: 22px 16px;
+    gap: 18px;
+  }
+
+  .promo-offers {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .promo-course {
+    padding: 17px;
+  }
+
+  .promo-course-top {
+    margin-bottom: 12px;
+  }
+
+  .promo-course h3 {
+    font-size: 16px;
+  }
+
+  .promo-pricing {
+    margin: 12px 0 15px;
+  }
+
+  .promo-pricing strong {
+    font-size: 23px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .promo-course {
+    transition: none;
+  }
+
+  .promo-course:hover {
+    transform: none;
+  }
+}
+
+
+
+
+

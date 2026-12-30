@@ -28,7 +28,7 @@ window.SITE_DATA = {
     {
       "slug": "robotics-engineering",
       "course_id": "001",
-      "title": "Robotics Diploma ( 1st year )",
+      "title": "Robotics Engineering Diploma ( 1st year )",
       "source_file": "02_diploma_courses/001_robotics-engineering.md",
       "course_type": "diploma",
       "availability": "contact_to_confirm",
@@ -1459,7 +1459,7 @@ window.SITE_DATA = {
     {
       "slug": "embedded-engineering",
       "course_id": "004",
-      "title": "Embedded Diploma",
+      "title": "Embedded Engineering Diploma",
       "source_file": "02_diploma_courses/004_embedded-engineering.md",
       "course_type": "diploma",
       "availability": "contact_to_confirm",
