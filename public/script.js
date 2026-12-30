@@ -752,22 +752,22 @@
     {
       slug: 'embedded-engineering',
       originalPrice: 1500000,
-      promoPrice: 700000,
+      promoPrice: 350000,
     },
     {
       slug: 'ai-crash-course',
       originalPrice: 1000000,
-      promoPrice: 500000,
+      promoPrice: 250000,
     },
     {
       slug: 'full-stack-system-architect',
       originalPrice: 700000,
-      promoPrice: 300000,
+      promoPrice: 200000,
     },
     {
       slug: 'robotics-engineering',
       originalPrice: 3500000,
-      promoPrice: 1000000,
+      promoPrice: 700000,
     },
   ];
 
