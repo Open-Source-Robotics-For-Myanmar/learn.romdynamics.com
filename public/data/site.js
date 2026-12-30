@@ -5417,8 +5417,8 @@ window.SITE_DATA = {
         }
       ],
       "outline": {
-        "total_videos": 75,
-        "declared_videos": 75,
+        "total_videos": 90,
+        "declared_videos": 90,
         "sections": [
           {
             "title": "Course videos",
@@ -5484,9 +5484,6 @@ window.SITE_DATA = {
               "Day 15 - 13 Preparation For Decoder Model Analysis",
               "Day 15 - 14 Decoder Model analysis",
               "Day 15 - 15 Llama 3-2-1B Decoder Model Usage",
-              "Day 15 - 99 Video ဖန်တီးရန်ကျန် (SeqToSeqထည့်ရန်)",
-              "Day 16 - 01 Axolotl FT ဖန်တီးရန်ကျန် (PEFT ဝင်ရန်)",
-              "Day 16 - 02 Swift FT ဖန်တီးရန်ကျန် (PEFT ဝင်ရန်)",
               "Day 17 - 01 langchain InContext Learning",
               "Day 17 - 02 langchain Prompt Template",
               "Day 17 - 03 langchain chains",
@@ -5498,6 +5495,30 @@ window.SITE_DATA = {
               "Day 17 - 09 RAG With Modular Gradio Project",
               "Day 17 - 10 Introduction to VectorDatabase",
               "Day 17 - 11 Chroma Database Operation"
+            ],
+            "children": []
+          },
+          {
+            "title": "Day 18 - Reinforcement Learning",
+            "videos": [
+              "Day 18 - 01 Introduction To ReinforcementLearning",
+              "Day 18 - 02 RLAgents Lifecycle",
+              "Day 18 - 03 EnvironmentModel-MDP",
+              "Day 18 - 04 MDP-InDetails",
+              "Day 18 - 05 Balancing Immediate LongTermsGoal",
+              "Day 18 - 06 Policy Evaluation&Improving",
+              "Day 18 - 07 DynamicsProgramming PlanningAlgorithms",
+              "Day 18 - 08 Trial Error Learning",
+              "Day 18 - 09 Multi ArmBandits Example",
+              "Day 18 - 10 Gathering Information FromExplore Exploit",
+              "Day 18 - 11 ExplorationStrategies",
+              "Day 18 - 12 OptimisticInitialization Strategy",
+              "Day 18 - 13 Explore Strategies Comparison",
+              "Day 18 - 14 Evaluating Agent Behaviors",
+              "Day 18 - 15 MC TD Algorithms",
+              "Day 18 - 16 TD Lambda EligibilityTraces",
+              "Day 18 - 17 4Types Of RLAgents",
+              "Day 18 - 18 Further Learning"
             ],
             "children": []
           }
