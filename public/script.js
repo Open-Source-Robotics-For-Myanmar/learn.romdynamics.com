@@ -1585,7 +1585,7 @@
                   </h2>
 
                   <p class="muted">
-                    ${course.outline.total_videos} video lessons
+                    ${course.outline.total_videos} lessons
                     in ${course.outline.sections.length} sections
                   </p>
 

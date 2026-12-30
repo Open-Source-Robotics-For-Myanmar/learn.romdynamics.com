@@ -1,4 +1,3 @@
-// Edit this file to update courses, contacts, Google Form and the fixed PCD Points rate.
 window.SITE_DATA = {
   "meta": {
     "title": "ROM Dynamics Learn — Robotics, AI & Embedded Systems",
@@ -51,8 +50,8 @@ window.SITE_DATA = {
         }
       ],
       "outline": {
-        "total_videos": 633,
-        "declared_videos": 633,
+        "total_videos": 648,
+        "declared_videos": 648,
         "sections": [
           {
             "title": "AMR 01 Linux System Foundation",
@@ -1173,6 +1172,27 @@ window.SITE_DATA = {
               }
             ],
             "type": "module"
+          },
+          {
+            "title": "AMR 10 Micro-ROS",
+            "videos": [
+              "01 Introduction to micro-ROS and Use Cases",
+              "02 micro-ROS Architecture (Client Library, Agent, and Middleware)",
+              "03 ROS 2 Concepts Refresher for Microcontrollers",
+              "04 Setting Up the micro-ROS Development Environment",
+              "05 Installing and Configuring the micro-ROS Agent",
+              "06 Building micro-ROS Firmware with colcon and micro_ros_setup",
+              "07 Supported RTOS and Hardware Overview (FreeRTOS, Zephyr, ESP32, STM32)",
+              "08 Creating a micro-ROS Publisher Node on an MCU",
+              "09 Creating a micro-ROS Subscriber Node on an MCU",
+              "10 Services, Parameters, and Timers in micro-ROS",
+              "11 Custom Messages and Interfaces for micro-ROS",
+              "12 micro-ROS Transport Options (Serial, UDP, and Wi-Fi)",
+              "13 Integrating micro-ROS with ESP32 (Practical Lab)",
+              "14 Integrating micro-ROS with STM32 / Arduino (Practical Lab)",
+              "15 Debugging, Monitoring, and Deploying micro-ROS Applications"
+            ],
+            "children": []
           }
         ]
       },
@@ -5729,52 +5749,245 @@ window.SITE_DATA = {
     {
       "slug": "full-stack-system-architect",
       "course_id": "026",
-      "title": "Full Stack System Architect Course",
+      "title": "Full-Stack System Architect Class",
       "source_file": "01_courses/026_full-stack-system-architect.md",
       "course_type": "course",
       "availability": "contact_to_confirm",
-      "fees": [],
+      "fees": [
+        {
+          "amount": 600000,
+          "basis": "course",
+          "mode": "Zoom Class Only"
+        }
+      ],
       "outline": {
-        "total_videos": 28,
-        "declared_videos": 28,
+        "total_videos": 57,
+        "declared_videos": 57,
         "sections": [
           {
-            "title": "zoom records",
-            "videos": [
-              "Day01_191225",
-              "Day02_201225",
-              "Day03_211225",
-              "Day04_261225_part1",
-              "Day04_261225_part2",
-              "Day04_261225_part3",
-              "Day05_271225",
-              "Day06_281225",
-              "Day07_020126",
-              "Day08_030126",
-              "Day09_040126",
-              "Day10_090126",
-              "Day11_100126",
-              "Day12_110126",
-              "Day13_160126_Exam",
-              "Day14_170126",
-              "Day15_230126",
-              "Day16_250126",
-              "Day17_300126",
-              "Day18_310126",
-              "Day19_010226",
-              "Day20_060226",
-              "Day21_070226",
-              "Day22_080226",
-              "Day23_130226",
-              "Day24_140226",
-              "Day25_150226",
-              "Day26_160226"
-            ],
-            "children": []
+            "title": "Module 01: Core Linux Infrastructure, Networking & Security Foundation",
+            "videos": [],
+            "children": [
+              {
+                "title": "1.1 Core Linux Fundamentals",
+                "videos": [
+                  "Linux OS Basics, File System Hierarchy (FHS), User and Group Management, Process and Job Management"
+                ],
+                "children": []
+              },
+              {
+                "title": "1.2 Package Management & SSH",
+                "videos": [
+                  "Managing Software Packages (YUM/DNF)",
+                  "Using Secure Shell (ssh) for remote administration and key-based authentication"
+                ],
+                "children": []
+              },
+              {
+                "title": "1.3 Networking Configuration",
+                "videos": [
+                  "IP Addressing, Subnetting, Gateway Concepts",
+                  "Static vs. Dynamic Configuration",
+                  "Using nmcli (Command-Line) and nmtui (TUI) for network setup"
+                ],
+                "children": []
+              },
+              {
+                "title": "1.4 Network Packet Types & Protocol",
+                "videos": [
+                  "Understanding the OSI Model",
+                  "Deep dive into fundamental network protocols: TCP, IP, and UDP (Architectural understanding of connection states and reliability)"
+                ],
+                "children": []
+              },
+              {
+                "title": "1.5 System Security Principles",
+                "videos": [
+                  "SELinux Architecture (Targeted, Enforcing/Permissive Modes, Contexts)",
+                  "FirewallD configuration (Zones, Services, Ports)"
+                ],
+                "children": []
+              },
+              {
+                "title": "1.6 Monitoring, Logging & Scheduling",
+                "videos": [
+                  "System Logging (Journald/rsyslog) and Log Analysis",
+                  "Automated Task Scheduling using Cron (chron concepts)"
+                ],
+                "children": []
+              },
+              {
+                "title": "1.7 LAB EXAM",
+                "videos": [
+                  "Practical Exam: Complete configuration of a secure, networked Linux server environment (Hands-on practical assessment)"
+                ],
+                "children": []
+              }
+            ]
+          },
+          {
+            "title": "Module 02: Cloud, Virtualization & Containerization Architecture",
+            "videos": [],
+            "children": [
+              {
+                "title": "2.1 Cloud Computing Fundamentals",
+                "videos": [
+                  "Service Models (IaaS, PaaS, SaaS) Concepts",
+                  "Deployment Models (Public, Private, Hybrid)",
+                  "Architectural implications of Cloud vs. On-Premise"
+                ],
+                "children": []
+              },
+              {
+                "title": "2.2 Virtualization vs. Containerization",
+                "videos": [
+                  "Architectural differences and use cases (e.g., KVM vs. Docker)",
+                  "Understanding resource isolation and overhead"
+                ],
+                "children": []
+              },
+              {
+                "title": "2.3 Docker Administration Mastery",
+                "videos": [
+                  "Docker Engine Installation and Configuration",
+                  "Images, Containers, and Dockerfile creation",
+                  "Container Networking and Storage Volumes"
+                ],
+                "children": []
+              },
+              {
+                "title": "2.4 Container Orchestration Introduction",
+                "videos": [
+                  "Kubernetes (K8s) Intro: Pods, Nodes, Deployments, and Services Concepts",
+                  "Docker Swarm Intro: Basic cluster management and scaling"
+                ],
+                "children": []
+              }
+            ]
+          },
+          {
+            "title": "Module 03: CI/CD & Build System Automation Pipeline",
+            "videos": [],
+            "children": [
+              {
+                "title": "3.0 Software Development Life Cycle (SDLC) Principles",
+                "videos": [
+                  "Introduction to SDLC: Phases and models (e.g., Waterfall, Agile, DevOps)",
+                  "The Role of Automation in SDLC: How CI/CD transforms the traditional SDLC",
+                  "Version Control Mastery: Deep dive into Git flow and branching strategies for CI/CD"
+                ],
+                "children": []
+              },
+              {
+                "title": "3.1 Build Systems and Automation Tools",
+                "videos": [
+                  "CMAKE (Cross-platform build system) concepts for compiling C/C++ projects",
+                  "Package Management tools for Web (e.g., npm, yarn) and other common build tools"
+                ],
+                "children": []
+              },
+              {
+                "title": "3.2 CI/CD Platform and Agent Configuration",
+                "videos": [
+                  "Introduction to GitHub Actions: Workflows, Runners (managed agents), Jobs, and Steps architecture",
+                  "Setting up GitHub Actions: Using the .github/workflows directory and YAML syntax",
+                  "Secrets Management: Handling credentials securely within the pipeline"
+                ],
+                "children": []
+              },
+              {
+                "title": "3.3 CI/CD Pipeline Design",
+                "videos": [
+                  "Principles of Continuous Integration (CI) and Continuous Delivery/Deployment (CD)",
+                  "Pipeline Stages: Detailed breakdown of Source, Build, Test, Security Scanning, and Deploy stages",
+                  "Designing secure and efficient pipeline flows (e.g., fan-out/fan-in strategies)"
+                ],
+                "children": []
+              },
+              {
+                "title": "3.4 DevOps Pipeline Implementation (Lab Focus)",
+                "videos": [
+                  "Implementing a complete CI/CD pipeline for C++ Applications using CMAKE and GitHub Actions",
+                  "Implementing a complete CI/CD pipeline for Web Applications using Node/npm and GitHub Actions",
+                  "Practical implementation overview using GitHub Actions for automated testing and deployment"
+                ],
+                "children": []
+              }
+            ]
+          },
+          {
+            "title": "Module 04: Embedded Kernel, Storage & Custom OS Design",
+            "videos": [],
+            "children": [
+              {
+                "title": "4.1 Linux Storage Management in Embedded Systems",
+                "videos": [
+                  "Partitioning Schemes: Review of GPT vs. MBR",
+                  "Flash Memory Concepts: Introduction to NOR and NAND Flash and their unique challenges (wear leveling, bad blocks)",
+                  "Logical Volume Management (LVM) Review: When and why LVM is still relevant, even in embedded contexts"
+                ],
+                "children": []
+              },
+              {
+                "title": "4.2 Embedded & Custom File Systems",
+                "videos": [
+                  "Common Linux File Systems (ext4, XFS) and their limitations in embedded environments",
+                  "Specialized Embedded File Systems: Deep dive into JFFS2 (Journaling Flash File System, version 2) and UBIFS (Unsorted Block Image File System)",
+                  "Read-Only Root Filesystems: Concepts of squashfs and tmpfs for system stability and power-loss robustness",
+                  "Network File System (NFS) setup for remote debugging and boot"
+                ],
+                "children": []
+              },
+              {
+                "title": "4.3 Embedded Linux Kernel Deep Dive",
+                "videos": [
+                  "Kernel Architecture Review: Monolithic vs. Microkernel, and the role of the Linux kernel in embedded systems",
+                  "The Boot Process (Revised): Focus on the bootloader (e.g., U-Boot concepts), kernel decompression, and the initial execution of the custom root filesystem",
+                  "Role of initramfs and systemd in a minimal environment"
+                ],
+                "children": []
+              },
+              {
+                "title": "4.4 Linux Kernel Modules and Device Drivers",
+                "videos": [
+                  "Kernel Configuration (menuconfig): Understanding how to select and compile only necessary features for a minimal, optimized kernel",
+                  "Loading, Unloading, and Managing Kernel Modules for custom hardware support",
+                  "Device Driver Introduction: Conceptual understanding of how to interface custom hardware using modules"
+                ],
+                "children": []
+              },
+              {
+                "title": "4.5 Custom OS Build Systems Architecture",
+                "videos": [
+                  "Buildroot Introduction: Creating a simple, minimal Linux root file system and cross-compilation basics",
+                  "Yocto Project (Poky) Architecture and Workflow: Understanding the layers, recipes, and classes for industrial-grade custom OS creation",
+                  "Cross-Compilation Toolchain Concepts (Crucial for embedded development)"
+                ],
+                "children": []
+              },
+              {
+                "title": "4.6 Lab: QEMU-Focused Embedded OS Development",
+                "videos": [
+                  "QEMU Fundamentals: Installation, setup, and key arguments (-kernel, -initrd, -append, -hda)",
+                  "Lab 1: Booting a Custom Kernel in QEMU: Booting a self-compiled kernel image with a minimal initramfs",
+                  "Lab 2: Testing Buildroot/Yocto Images in QEMU: Deploying and testing the complete custom OS image (from 4.5) inside the QEMU virtual environment"
+                ],
+                "children": []
+              },
+              {
+                "title": "4.7 FINAL EXAM",
+                "videos": [
+                  "Comprehensive theoretical and conceptual exam covering all modules"
+                ],
+                "children": []
+              }
+            ]
           }
         ]
       },
-      "category": "Software Engineering"
+      "category": "Software Engineering",
+      "summary": "System Architect Mastery: Infrastructure (Data Center), Containerization (Development, isolated Production Environment), Custom OS Design (Robotics, AI, IoT, Embedded System) and CI/CD Automation Pipeline (DevOps - Build system).",
+      "duration": "2 Months"
     },
     {
       "slug": "mathematics-for-robotics-and-ai",
