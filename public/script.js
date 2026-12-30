@@ -745,30 +745,29 @@
      9. NEW YEAR PROMOTION COUNTDOWN
   ======================================================= */
 
+  // testing 
+  const PROMO_TEST_MODE = false; 
+
   const newYearPromotions = [
     {
-      title: 'Embedded Engineering Diploma',
+      slug: 'embedded-engineering',
       originalPrice: 1500000,
       promoPrice: 700000,
-      category: 'EMBEDDED SYSTEMS',
     },
     {
-      title: 'AI Crash Course',
+      slug: 'ai-crash-course',
       originalPrice: 1000000,
       promoPrice: 500000,
-      category: 'ARTIFICIAL INTELLIGENCE',
     },
     {
-      title: 'Full-Stack System Architect Class',
+      slug: 'full-stack-system-architect',
       originalPrice: 700000,
       promoPrice: 300000,
-      category: 'SOFTWARE ENGINEERING',
     },
     {
-      title: 'Robotics Engineering Diploma ( 1st year )',
+      slug: 'robotics-engineering',
       originalPrice: 3500000,
       promoPrice: 1000000,
-      category: 'ROBOTICS ENGINEERING',
     },
   ];
 
@@ -781,23 +780,42 @@
 
     if (!offers) return;
 
+    const courses = window.SITE_DATA?.courses ?? [];
+
     offers.innerHTML = newYearPromotions
-      .map(course => {
+      .map(promotion => {
+        // Get the actual course from the main dataset
+        const course = courses.find(
+          item => item.slug === promotion.slug
+        );
+
+        console.log("Course found for promotion:", course);
+
+        // Skip promotions whose course doesn't exist
+        if (!course) {
+          console.warn(
+            `Promotion course not found: ${promotion.slug}`
+          );
+          return '';
+        }
+
         const discount = Math.round(
-          (1 - course.promoPrice / course.originalPrice) * 100
+          (1 - promotion.promoPrice / promotion.originalPrice) * 100
         );
 
         return `
           <article class="promo-course">
 
             <div class="promo-course-top">
+
               <span class="promo-course-category">
-                ${escape(course.category)}
+                ${escape(course.category || 'COURSE')}
               </span>
 
               <span class="promo-discount">
                 ${discount}% OFF
               </span>
+
             </div>
 
             <h3>
@@ -807,17 +825,17 @@
             <div class="promo-pricing">
 
               <del>
-                ${formatMMK(course.originalPrice)}
+                ${formatMMK(promotion.originalPrice)}
               </del>
 
               <strong>
-                ${formatMMK(course.promoPrice)}
+                ${formatMMK(promotion.promoPrice)}
               </strong>
 
             </div>
 
             <a
-              href="#courses"
+              href="#course/${encodeURIComponent(course.slug)}"
               class="button promo-course-button"
             >
               Explore course ${icon('arrow')}
@@ -831,6 +849,7 @@
     offers.hidden = false;
   }
 
+
   function startPromoCountdown() {
     clearInterval(promoTimer);
 
@@ -839,7 +858,40 @@
 
     if (!countdown || !promo) return;
 
+    const showPromotion = () => {
+      const copy = promo.querySelector('.promo-copy');
+      const countdownPanel = promo.querySelector('.promo-countdown');
+
+      if (copy) {
+        copy.querySelector('.promo-kicker').textContent =
+          'NEW YEAR SPECIAL · LIMITED-TIME OFFER';
+
+        copy.querySelector('h2').textContent =
+          'Start the New Year with a New Skill.';
+
+        copy.querySelector('p[lang="my"]').textContent =
+          'နှစ်သစ်ကူး အထူးလျှော့စျေးဖြင့် သင်တန်းများကို ယခုအချိန်တွင် အပ်နှံနိုင်ပါပြီ။';
+
+        promo.querySelector('#promo-status').textContent =
+          'New Year Promotion is LIVE';
+      }
+
+      if (countdownPanel) {
+        countdownPanel.hidden = true;
+      }
+
+      promo.classList.add('is-live');
+
+      renderPromoOffers();
+    };
+
     const now = Date.now();
+
+    // testing 
+    if (PROMO_TEST_MODE) {
+      showPromotion();
+      return;
+    }
 
     const dateParts = Object.fromEntries(
       new Intl.DateTimeFormat('en-US', {
@@ -869,32 +921,7 @@
       liveUntil = Date.UTC(year + 1, 0, 1, 14, 0);
     }
 
-    const showPromotion = () => {
-      const copy = promo.querySelector('.promo-copy');
-      const countdownPanel = promo.querySelector('.promo-countdown');
-
-      if (copy) {
-        copy.querySelector('.promo-kicker').textContent =
-          'NEW YEAR SPECIAL · LIMITED-TIME OFFER';
-
-        copy.querySelector('h2').textContent =
-          'Start the New Year with a New Skill.';
-
-        copy.querySelector('p[lang="my"]').textContent =
-          'နှစ်သစ်ကူး အထူးလျှော့စျေးဖြင့် သင်တန်းများကို ယခုအချိန်တွင် အပ်နှံနိုင်ပါပြီ။';
-
-        promo.querySelector('#promo-status').textContent =
-          'New Year Promotion is LIVE';
-      }
-
-      if (countdownPanel) {
-        countdownPanel.hidden = true;
-      }
-
-      promo.classList.add('is-live');
-
-      renderPromoOffers();
-    };
+   
 
     const update = () => {
       const currentTime = Date.now();
