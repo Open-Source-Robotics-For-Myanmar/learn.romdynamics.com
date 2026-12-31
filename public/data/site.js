@@ -5411,8 +5411,18 @@ window.SITE_DATA = {
       "availability": "contact_to_confirm",
       "fees": [
         {
+          "amount": 1000000,
+          "basis": "month",
+          "mode": "In Campus Class"
+        },
+        {
+          "amount": 700000,
+          "basis": "month",
+          "mode": "Online Live Class"
+        },
+        {
           "amount": 500000,
-          "basis": "course",
+          "basis": "month",
           "mode": "Online Recording (Google Classroom) Class"
         }
       ],
@@ -5776,9 +5786,19 @@ window.SITE_DATA = {
       "availability": "contact_to_confirm",
       "fees": [
         {
-          "amount": 600000,
-          "basis": "course",
-          "mode": "Zoom Class Only"
+          "amount": 1000000,
+          "basis": "month",
+          "mode": "In Campus Class"
+        },
+        {
+          "amount": 700000,
+          "basis": "month",
+          "mode": "Online Live Class"
+        },
+        {
+          "amount": 500000,
+          "basis": "month",
+          "mode": "Online Recording (Google Classroom) Class"
         }
       ],
       "outline": {
